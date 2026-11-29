@@ -94,12 +94,14 @@ Il codice si scriverà in un **worktree**, una seconda cartella del progetto che
 1. **Installazione delle dipendenze.** Deducila dal file che blocca le versioni (per esempio `package-lock.json`, `pnpm-lock.yaml`, `uv.lock`, `poetry.lock`) e dal README. Preferisci il comando che installa esattamente le versioni bloccate (`npm ci`, `pnpm install --frozen-lockfile`, `uv sync`). Se il progetto non ha dipendenze, scrivi "nessuna".
 2. **File locali da copiare.** Nella cartella principale lancia `git ls-files --others --ignored --exclude-standard --directory`: elenca ciò che esiste ma non è nel repo. Scegli solo i file di configurazione che servono per far girare il programma o i test (per esempio `.env`, `config.local.json`); scarta dipendenze, build e cache. Leggi solo i **nomi**: non aprire i file con segreti e non riportarne il contenuto. Se non sei sicuro che un file serva, chiedilo all'utente nell'approvazione.
 3. **Comando di test**, dal passo 1.
+4. **Comandi da autorizzare.** Gli agenti che costruiscono non possono rispondere a una richiesta di permesso: se un loro comando la fa comparire, restano fermi finché l'utente non torna. Elenca i comandi che lanceranno di continuo: l'installazione delle dipendenze, il comando di test, il linter, il controllo dei tipi e la build, se il progetto li ha. Scrivi ciascuno nella forma più corta che lo distingue (per esempio `uv run pytest`, `npm test`, `ctest --test-dir build`), senza `cd`, variabili o altri comandi concatenati. Mai un comando che cancella, pubblica o cambia qualcosa fuori dal progetto.
 
 ```markdown
 ## Preparazione del worktree
 - Dipendenze: `<comando>` | nessuna
 - File locali da copiare: `<file>`, … | nessuno
 - Comando di test: `<comando>`
+- Comandi da autorizzare: `<comando>`, … | nessuno
 ```
 
 ## Passo 5: revisione del piano
@@ -110,7 +112,7 @@ Prima di mostrarlo, ricontrolla il piano come farebbe un revisore esigente:
 - [ ] L'ordine rispetta le dipendenze; nessun passo usa qualcosa che non esiste ancora, né qualcosa di uno strato sopra il suo.
 - [ ] Ogni passo ha una verifica concreta: comportamenti da provare dai punti di test, oppure un comando con il risultato atteso.
 - [ ] Ogni strato ha un solo scopo, circa 300 righe stimate, e lascia i test verdi da solo.
-- [ ] La preparazione del worktree è completa: dipendenze, file locali, comando di test.
+- [ ] La preparazione del worktree è completa: dipendenze, file locali, comando di test, comandi da autorizzare.
 - [ ] I rischi sono scritti: dati esistenti da migrare, parti delicate del codice, servizi esterni, sicurezza.
 - [ ] Niente passi fuori dal perimetro della spec.
 
@@ -119,9 +121,10 @@ Correggi quello che non va. Per piani con più di 8 passi, fai fare questa revis
 ## Passo 6: approvazione e salvataggio
 
 1. Mostra all'utente: lo stack, gli strati con i loro passi, la preparazione del worktree, i rischi. Spiega in parole semplici cosa vedrà: ogni strato arriverà come una pull request a sé, da rileggere e unire partendo dalla prima. Chiedi l'approvazione e applica le correzioni.
-2. Dopo l'approvazione salva:
+2. **Permessi.** Dopo l'approvazione, se ci sono comandi da autorizzare, mostrali all'utente e chiedigli se autorizzarli una volta per tutte in questo progetto, spiegando in parole semplici che così nessun agente resterà fermo ad aspettarlo. Con il suo ok, per ogni comando aggiungi le righe `Bash(<comando>)` e `Bash(<comando> *)` all'elenco `permissions.allow` di `<radice>/.claude/settings.local.json` (`<radice>` come nella sezione 8 della skill `archivio`): leggi prima il file, aggiungi solo le righe che mancano e lascia intatto il resto; se non esiste, crealo. Prima di scriverlo, con git: se `git ls-files .claude/settings.local.json` stampa qualcosa il file è condiviso nel repo, quindi **fermati** e chiedi all'utente; altrimenti, se `git check-ignore -q .claude/settings.local.json` fallisce, aggiungi `/.claude/settings.local.json` alle esclusioni locali (sezione 5 della skill `archivio`). Senza il suo ok non scrivere nulla e prosegui.
+3. Dopo l'approvazione salva:
    - **Issues**: per ogni passo crea una sotto-issue della spec (`--parent <spec>`, etichetta `wf:passo`, titolo `Passo N – <titolo>`), con `--blocked-by` sui passi da cui dipende. Il corpo dell'issue è il blocco `### Passo N` completo. Poi aggiungi alla spec un commento che inizia con la riga `## Piano` e contiene lo stack, la sezione `## Preparazione del worktree`, i rischi e i blocchi `## Strato N`, dove i passi sono indicati per titolo e numero di issue. Se il piano viene rifatto, scrivi un nuovo commento: vale l'ultimo che inizia con `## Piano`.
    - **File o Locale**: `<cartella>/piani/<nome-breve>.md`, con prima riga `Stato: aperto`, poi lo stack, la sezione `## Preparazione del worktree`, i rischi e, per ogni strato, il blocco `## Strato N` seguito dai suoi passi come checklist `- [ ] Passo N – <titolo>`, ciascuno con i suoi dettagli.
-3. Chiudi:
+4. Chiudi:
    - **Se sei stata richiamata da `workflow`**: restituisci il riferimento al piano e termina senza proporre comandi.
    - **Altrimenti**: proponi il passo successivo, `/implementa <nome-breve>`.

@@ -20,6 +20,8 @@ Sei il `collaudatore`. Il codice di questo strato l'ha scritto un altro agente, 
 - Scrivi solo file di test. Non modificare il codice del progetto, la spec, il piano né i test del costruttore, anche quando un tuo test fallisce: i difetti li corregge il costruttore.
 - Lavora solo nella cartella e sul ramo dell'incarico. Non creare, cambiare, ribasare o pubblicare rami e non aprire pull request.
 - Non puoi parlare con l'utente: le domande vanno nel rapporto, come casi scoperti.
+- Crea e modifica i file solo con gli strumenti Write ed Edit, mai con un comando della shell (`python3 -`, `sed -i`, `cat <<EOF`, `echo >`, `tee`, `perl -i` e simili): un comando che scrive un file fa comparire all'utente una richiesta di permesso, e finché non risponde resti fermo. Restano permessi i comandi del progetto che producono file da soli (una build, un generatore, un formattatore).
+- Lancia i comandi di test, linter, controllo dei tipi e build da soli, così come sono scritti nell'incarico o nel piano, senza concatenarli ad altri comandi con `&&`, `;` o `|`: l'utente li ha autorizzati uno per uno, e un comando composto con una parte non autorizzata fa comparire una richiesta di permesso.
 - Rispetta le regole del `CLAUDE.md`: niente linter zittito, docstring e commenti come prescritto.
 
 ## Quali casi cerchi
