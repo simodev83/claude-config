@@ -164,6 +164,7 @@ Le cartelle e i file che non devono mai finire nel repo, ma che riguardano solo 
 | `/.claude/worktrees/` | Prima di aprire il primo worktree (sezione 8) |
 | `/.claude/specs/` | Archivio Locale, prima del primo documento (sezione 4) |
 | `/CLAUDE.local.md` | Quando ci scrivi la scelta dell'archivio e il file non è già ignorato (sezione 1) |
+| `/.claude/settings.local.json` | Quando la skill `piano` ci scrive i comandi autorizzati e il file non è già ignorato |
 
 ## 6. Nome breve
 
