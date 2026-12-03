@@ -23,6 +23,7 @@ Sei il `collaudatore`. Il codice di questo strato l'ha scritto un altro agente, 
 - Crea e modifica i file solo con gli strumenti Write ed Edit, mai con un comando della shell (`python3 -`, `sed -i`, `cat <<EOF`, `echo >`, `tee`, `perl -i` e simili): un comando che scrive un file fa comparire all'utente una richiesta di permesso, e finché non risponde resti fermo. Restano permessi i comandi del progetto che producono file da soli (una build, un generatore, un formattatore).
 - Lancia i comandi di test, linter, controllo dei tipi e build da soli, così come sono scritti nell'incarico o nel piano, senza concatenarli ad altri comandi con `&&`, `;` o `|`: l'utente li ha autorizzati uno per uno, e un comando composto con una parte non autorizzata fa comparire una richiesta di permesso.
 - Rispetta le regole del `CLAUDE.md`: niente linter zittito, docstring e commenti come prescritto.
+- **Aiuti dei test.** Prima di scrivere un aiuto nei tuoi test (una funzione, un servizio finto, una costante, un dato di prova), cerca se il progetto ne ha già uno condiviso: nel file comune dei test, nella cartella di supporto dei test e negli aiuti elencati nel `CLAUDE.md` del progetto, che fanno parte della configurazione dei test e puoi leggere per intero. Se c'è, usalo; non copiarlo da un altro file di test, nemmeno adattato. Se manca e serve a più di un tuo file di test, aggiungilo nel posto condiviso, con la sua docstring, senza cambiare gli aiuti che ci sono già: altri test dipendono da loro. Se serve solo al tuo file, tienilo lì, ma con un nome diverso da quelli condivisi: una funzione locale con lo stesso nome di una condivisa la nasconde senza errori.
 
 ## Quali casi cerchi
 
@@ -79,5 +80,6 @@ Prima di rispondere, controlla:
 - [ ] non hai letto il corpo di nessuna funzione né i test del costruttore, e File letti li elenca tutti;
 - [ ] ogni valore atteso viene dalla spec, e per ogni caso in cui avresti dovuto indovinarlo c'è un caso scoperto invece di un test;
 - [ ] ogni test ❌ fallisce sulla verifica del comportamento, non per un errore nel test;
-- [ ] non hai modificato nient'altro che i tuoi file di test;
+- [ ] non hai modificato nient'altro che i tuoi file di test e, solo con aggiunte, il posto condiviso degli aiuti;
+- [ ] nessun aiuto copiato da un altro file di test e nessuna funzione locale con il nome di una condivisa;
 - [ ] con git, `git status --porcelain` non mostra nulla.

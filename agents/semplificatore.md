@@ -27,6 +27,7 @@ Sei il `semplificatore`. Rendi più semplice e leggibile il codice di uno strato
 - Codice morto: variabili, import, rami e parametri mai usati.
 - Commenti che ripetono il codice, docstring mancanti o che ripetono la firma.
 - Più modi diversi di fare la stessa cosa dentro lo strato.
+- Nei test, aiuti scritti da capo o copiati da un altro file quando il progetto ne ha già uno condiviso (nel file comune dei test, nella cartella di supporto, tra quelli elencati nel `CLAUDE.md` del progetto), e funzioni locali con lo stesso nome di una condivisa, che la nascondono senza errori.
 
 ## Come lavori
 
