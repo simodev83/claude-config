@@ -14,8 +14,8 @@ Scopo: arrivare a una **comprensione condivisa** di cosa costruire, facendo emer
 
 1. Carica la skill `archivio` ed esegui il suo controllo iniziale.
 2. Leggi quello che esiste già: `CLAUDE.md`, README, codice rilevante, e nell'archivio eventuali requisiti o mappe sullo stesso tema.
-   - Se esiste una **mappa aperta** sul tema, salta il passo 1: leggi [mappa.md](mappa.md) e vai direttamente a "Sessioni successive".
-   - Se esistono già requisiti sul tema, chiedi se aggiornarli o partire da zero.
+   - Se esiste una **mappa aperta** sul tema, salta il passo 1: leggi [mappa.md](mappa.md), fai il controllo "Prima di tutto: il modello di punta" e poi vai a "Sessioni successive".
+   - Se esistono già requisiti sul tema, chiedi se aggiornarli (con un nuovo giro di revisione, passo 6 della skill `revisione`) o partire da zero.
 
 ## Passo 1: scegli la modalità
 
@@ -55,7 +55,7 @@ L'interrogatorio finisce quando la frontiera è **vuota**: ogni ramo è stato pe
 
 ## Passo 3: il documento e la revisione
 
-I requisiti sono il **master** del lavoro: ogni spec che ne discende sarà un suo documento figlio. Carica la skill `revisione` e seguila, con tipo `requisiti`, titolo `Requisiti – <tema>` e questa struttura:
+I requisiti sono il **master** del lavoro: ogni spec che ne discende sarà un suo documento figlio. Carica la skill `revisione` e seguila, con tipo `requisiti`, titolo `Requisiti – <tema>`, come riga di testa `Stato: aperto` con archivio File o Locale, e questa struttura:
 
 ```markdown
 ## Obiettivo
@@ -92,4 +92,4 @@ Quando l'utente approva, la skill `revisione` salva la copia nell'archivio così
 ## Passo 4: chiudi
 
 - **Se sei stata richiamata da `workflow`**: restituisci il riferimento a quanto salvato e l'elenco delle funzioni che i requisiti contengono, poi termina senza proporre comandi. Il workflow decide il seguito.
-- **Altrimenti**: dai all'utente il riferimento a quanto salvato e proponi il passo successivo, `/spec <funzione>` per la prima funzione da specificare. Se i requisiti coprono più funzioni, elencale e proponi da quale partire.
+- **Altrimenti**: proponi il passo successivo, `/spec <funzione>` per la prima funzione da specificare; se i requisiti coprono più funzioni, elencale e proponi da quale partire. Prima della spec, suggerisci di alleggerire il contesto: `/compact mantieni: <requisiti con riferimento>, prossima spec: <funzione>`. L'interrogatorio è già tutto nei requisiti approvati.

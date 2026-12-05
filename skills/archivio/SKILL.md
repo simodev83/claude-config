@@ -136,14 +136,15 @@ La struttura è la stessa; cambia solo la cartella di partenza, `<cartella>`: `d
 ├── mappa-<tema>.md          ← modalità mappa: indice
 ├── decisioni/<tema>/NN-<titolo>.md
 ├── spec/<nome-breve>.md
-└── piani/<nome-breve>.md    ← i passi sono una checklist "- [ ]"
+├── piani/<nome-breve>.md    ← i passi sono una checklist "- [ ]"
+└── follow-up/<nome-breve>.md
 ```
 
 Ogni file inizia con una riga `Stato: aperto | chiuso | implementato | implementato sul ramo <ramo>` e, se serve, `Bloccato da: <file>`. I nomi dei file sono in minuscolo, senza accenti, con trattini al posto degli spazi.
 
 **File con git: commit dei documenti.** I documenti condivisi e quelli di una singola funzione vanno su rami diversi, così nessun documento sparisce cambiando ramo:
 
-- **Requisiti, mappa e decisioni** servono a tutte le funzioni: vanno sul **ramo principale**. Dopo averli salvati, se sei sul ramo principale, fai il commit indicando i percorsi esatti, per esempio `git add docs/workflow/requisiti-<tema>.md` e poi `git commit -m "Requisiti: <tema>"`. Se non sei sul ramo principale, lascia i file senza commit e avvisa l'utente.
+- **Requisiti, mappa, decisioni e follow-up** servono a tutte le funzioni: vanno sul **ramo principale**. Dopo averli salvati, se sei sul ramo principale, fai il commit indicando i percorsi esatti, per esempio `git add docs/workflow/requisiti-<tema>.md` e poi `git commit -m "Requisiti: <tema>"`. Se non sei sul ramo principale, lascia i file senza commit e avvisa l'utente.
 - **Spec e piano** di una funzione si salvano senza commit nella cartella principale del progetto. Quando si apre il worktree vengono spostati dentro ed entrano nel suo primo commit (sezione 8).
 
 **Locale.** Prima di scrivere il primo documento, se il progetto usa git:
@@ -311,7 +312,7 @@ Il corpo ha quattro parti: **Cosa** (il comportamento sbagliato, in parole sempl
 
 1. Nome breve del problema (sezione 6) e ramo `fix/<nome-breve>`; se il nome è già usato, scegline un altro.
 2. Preparazione: guarda nel progetto come si installano le dipendenze, quali file locali servono e come si lanciano i test. Se uno di questi punti non è chiaro, chiedi all'utente; altrimenti mostrali in una riga e prosegui.
-3. Apri il worktree come nella sezione 8, con quel ramo e quella preparazione; il passo 7 (documenti) non si applica.
-4. Lancia un `costruttore` con l'incarico del punto b.1 della skill `implementa`. Spec e piano sono il follow-up, il passo è `Correzione – <problema>`, i criteri sono "il comportamento corretto descritto nel follow-up", i punti di test quelli della proposta. Al rapporto fai i controlli del punto b.3 della skill `implementa`; se risponde `BLOCCATO`, porta la domanda all'utente.
+3. Se la sessione è già in un worktree (per esempio quello della funzione, dopo `implementa`), annota il suo percorso ed esci con `ExitWorktree` e `action: "keep"`. Poi apri il worktree della correzione come nella sezione 8, con quel ramo e quella preparazione; il passo 7 (documenti) non si applica.
+4. Leggi i punti b.1 e b.3 nel file `~/.claude/skills/implementa/SKILL.md`, senza caricare la skill (la avvierebbe). Lancia un `costruttore` con l'incarico del punto b.1. Spec e piano sono il follow-up, il passo è `Correzione – <problema>`, i criteri sono "il comportamento corretto descritto nel follow-up", i punti di test quelli della proposta. Al rapporto fai i controlli del punto b.3; se risponde `BLOCCATO`, porta la domanda all'utente.
 5. Consegna come nella sezione 10 con uno strato solo, ma **senza avviare la guardia**: questa sessione ha un altro lavoro. Il corpo della pull request dice cosa cambia, quali test lo verificano e chiude il follow-up (`Closes #<numero>` con Issues).
-6. Esci dal worktree con `ExitWorktree` e `action: "keep"` e torna al lavoro di prima. All'utente scrivi una riga sola: la pull request (o il ramo), da rileggere e unire quando vuole, e che può farla sorvegliare con `/guardia` in un'altra sessione. Il worktree si chiude dopo il merge (sezione 8, "Chiusura").
+6. Con archivio File o Locale, la prima riga del follow-up diventa `Stato: in correzione sul ramo <ramo>`. Esci dal worktree con `ExitWorktree` e `action: "keep"`; se al passo 3 eri in un altro worktree, rientraci con `EnterWorktree` e il percorso annotato. Poi torna al lavoro di prima. All'utente scrivi una riga sola: la pull request (o il ramo), da rileggere e unire quando vuole, e che può farla sorvegliare con `/guardia` in un'altra sessione. Il worktree si chiude dopo il merge (sezione 8, "Chiusura").

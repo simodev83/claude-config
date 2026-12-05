@@ -35,11 +35,11 @@ In un progetto scrivi `/workflow <cosa vuoi costruire>`. Claude:
 1. ti fa domande finché è chiaro cosa serve (requisiti) e scrive il contratto di ogni funzione, con i criteri per dire che funziona (spec);
 2. divide il lavoro in passi piccoli, raggruppati in strati: ogni strato diventerà una pull request da rileggere (piano);
 3. ogni documento lo scrive su Claude Docs e ti scrive «📄 … pronto, in attesa della tua revisione». Tu commenti le parti da cambiare e scrivi `rivisto`: Claude applica i commenti e risponde in ogni discussione. Quando scrivi `approvato`, il documento si sposta nell'archivio (issue o cartella), dove non cambia più, e ti chiede di cancellare quello su Docs. Un commento con @Claude lo lavora subito un'altra sessione su claude.ai, che non conosce la conversazione: per la revisione bastano commenti semplici;
-4. requisiti e spec si scrivono in una sessione dei documenti, che non si chiude: dopo ogni spec approvata Claude ti dice di aprire una sessione nuova con `/workflow <funzione>` per costruirla e di scrivere `/compact` qui prima della spec successiva;
+4. requisiti e spec si scrivono in una sessione dei documenti, che non si chiude: dopo ogni spec approvata Claude ti dice di aprire una sessione nuova con `/workflow <nome-breve>` per costruirla e di scrivere `/compact` qui prima della spec successiva;
 5. dopo il tuo ok sul piano costruisce da solo, in una cartella a parte (worktree) che non tocca il tuo lavoro: un agente per passo, sempre con il test prima del codice; poi, per ogni strato, un secondo agente che cerca i casi limite leggendo solo la spec (se trova un caso che la spec non copre si ferma e ti chiede cosa deve succedere), il riordino e la revisione; alla fine un collaudo criterio per criterio e caso per caso;
 6. se il progetto è su GitHub apre le pull request e resta a sorvegliarle: risponde ai commenti e corregge finché non le unisci tu; altrimenti lascia un ramo pronto da unire.
 
-Si ferma a chiederti qualcosa solo quando serve una tua decisione. I problemi trovati per strada, fuori dal lavoro in corso, te li presenta alla fine: li salvi come follow-up (etichetta `wf:follow-up`), li fai correggere subito con una pull request a parte, oppure li ignori. Per un bug basta `/tdd <cosa non funziona>`.
+Si ferma a chiederti qualcosa solo quando serve una tua decisione. I problemi trovati per strada, fuori dal lavoro in corso, te li presenta alla fine della costruzione, o subito se li trova mentre scrive i documenti: li salvi come follow-up (etichetta `wf:follow-up`), li fai correggere subito con una pull request a parte, oppure li ignori. Per un bug basta `/tdd <cosa non funziona>`.
 
 Ogni tanto, per fare ordine:
 

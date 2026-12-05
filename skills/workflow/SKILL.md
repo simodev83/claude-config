@@ -32,7 +32,7 @@ Ogni "approvato" chiude una revisione su Claude Docs (skill `revisione`): il doc
    - `stato.md` dice `Consegna: da fare`: la costruzione si era fermata; proponi di riprenderla con `implementa`, che riparte dal file di stato;
    - non c'è `stato.md`: è un lavoro di `tdd` usata da sola; proponi di rilanciare `/tdd` con lo stesso obiettivo, che riprende il worktree.
 4. Se il lavoro è già iniziato ma non ancora in costruzione, di' all'utente a che punto è ("Requisiti fatti, spec approvata, manca il piano").
-   - Spec approvata senza piano: è una **sessione di costruzione** aperta con `/workflow <nome-breve>`. Riparti direttamente dal piano, senza chiedere; per una funzione piccola (percorso spec → implementa) riparti da `implementa`, che scrive da sé il mini-piano.
+   - Spec approvata senza piano: è una **sessione di costruzione** aperta con `/workflow <nome-breve>`. Salta il passo 1 e leggi la riga `Percorso:` della spec, scelta con l'utente nella sessione dei documenti: `con piano` → riparti da `piano`; `senza piano` → riparti da `implementa`, che scrive da sé il mini-piano. Non chiedere di nuovo.
    - Negli altri casi proponi di ripartire dalla fase successiva. Se c'è una mappa aperta, si riparte da `requisiti`, che proseguirà la mappa.
 
 ## Passo 1: dimensione e percorso
@@ -53,14 +53,14 @@ Una fase si salta **solo** dopo l'ok esplicito dell'utente.
 
 Richiama ogni fase con lo strumento Skill, passando il tema o la funzione come argomento.
 
-1. **`requisiti`**: finisce quando l'utente approva il documento dei requisiti. È il **primo punto di approvazione**.
+1. **`requisiti`**: finisce quando l'utente approva il documento dei requisiti. È il **primo punto di approvazione**. Prima della prima spec, sotto il messaggio di approvazione scrivi: `Qui scrivi: /compact mantieni: sessione dei documenti di /workflow <tema>, <requisiti con riferimento>, prima spec: <funzione>`, e aspetta che l'utente lo faccia o ti dica di proseguire.
    - Se l'utente sceglie la modalità mappa, questa sessione si ferma dopo aver tracciato la mappa o risolto una decisione. Spiega che il workflow riprenderà con `/workflow <tema>` nelle prossime sessioni, una decisione alla volta.
    - Se i requisiti contengono più funzioni, elencale e chiedi da quale partire. Le fasi successive si fanno **una funzione alla volta**.
 2. **`spec`**: finisce quando l'utente approva la spec. È il **secondo punto di approvazione**, e chiude il lavoro di questa sessione su quella funzione: la costruzione parte in una sessione nuova. Sotto il messaggio di approvazione della skill `revisione` scrivi:
 
    ```
-   1. Apri una nuova sessione e scrivi: /workflow <nome-breve>   (riparte dal piano)
-   2. Qui scrivi: /compact mantieni: <requisiti con riferimento>, spec approvate con i riferimenti, prossima spec: <funzione>
+   1. Apri una nuova sessione e scrivi: /workflow <nome-breve>   (riparte dal piano, o da implementa se il percorso è senza piano)
+   2. Qui scrivi: /compact mantieni: sessione dei documenti di /workflow <tema>, <requisiti con riferimento>, spec approvate con i riferimenti, prossima spec: <funzione>
    ```
 
    La seconda riga solo se nei requisiti restano funzioni senza spec: dopo il `/compact` dell'utente si prosegue qui con la spec successiva. Se non ne restano, la sessione dei documenti ha finito.

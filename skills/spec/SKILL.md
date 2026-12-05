@@ -37,10 +37,13 @@ Scegli il **nome breve** della funzione (regole nella sezione 6 della skill `arc
 - nell'archivio: con Issues `gh issue list --label "wf:spec" --state all --search "\"Nome breve: <nome-breve>\""`, con File o Locale il file `<cartella>/spec/<nome-breve>.md`;
 - con git: il worktree `.claude/worktrees/<nome-breve>` in `git worktree list` e i rami di `git branch --list "*/<nome-breve>*"`.
 
-Se è già usato per la stessa funzione, chiedi all'utente se aggiornare la spec esistente; altrimenti scegline un altro.
+Se è già usato per la stessa funzione, chiedi all'utente se aggiornare la spec esistente (con un nuovo giro di revisione, passo 6 della skill `revisione`); altrimenti scegline un altro.
+
+Scrivi in testa anche il **percorso**: `con piano` oppure `senza piano`. Se ti ha richiamata `workflow`, è quello scelto al suo passo 1 ("spec → implementa" è senza piano); da sola, `con piano` se la funzione tocca più parti del sistema o richiede scelte tecniche. La sessione che costruirà la funzione lo leggerà da qui.
 
 ```markdown
 Nome breve: <nome-breve>
+Percorso: con piano | senza piano
 
 ## Problema
 <il problema dal punto di vista dell'utente>
@@ -81,7 +84,7 @@ Regole:
 
 ## Passo 4: approvazione e salvataggio
 
-1. Carica la skill `revisione` e seguila, con tipo `spec`, titolo `Spec – <Funzione>` e come **master** i requisiti collegati, se ci sono: la spec è un loro documento figlio.
+1. Carica la skill `revisione` e seguila, con tipo `spec`, titolo `Spec – <Funzione>`, come **master** i requisiti collegati se ci sono (la spec è un loro documento figlio), e come righe di testa `Nome breve:` e `Percorso:`, precedute da `Stato: aperto` con archivio File o Locale.
 2. Quando l'utente approva, la skill `revisione` salva la copia nell'archivio così:
    - **Issues**: issue `Spec – <Funzione>` con etichetta `wf:spec`. Se esiste un'issue di requisiti o una mappa collegata, crea la spec come sua sotto-issue (`--parent`).
    - **File o Locale**: `<cartella>/spec/<nome-breve>.md`, con prima riga `Stato: aperto`.
@@ -90,8 +93,8 @@ Regole:
    - **Altrimenti**: questa è la sessione dei documenti. La costruzione parte in una sessione nuova, mentre qui si passa alla spec successiva con il contesto alleggerito. Sotto il messaggio di approvazione della skill `revisione`, aggiungi:
 
      ```
-     1. Apri una nuova sessione e scrivi: /workflow <nome-breve>   (riparte dal piano)
-     2. Qui scrivi: /compact mantieni: <master con riferimento>, spec approvate con i riferimenti, prossima spec: <funzione>
+     1. Apri una nuova sessione e scrivi: /workflow <nome-breve>   (riparte dal piano, o da implementa se il percorso è senza piano)
+     2. Qui scrivi: /compact mantieni: sessione dei documenti, <master con riferimento>, spec approvate con i riferimenti, prossima spec: <funzione>
      ```
 
      La seconda riga solo se nei requisiti restano funzioni senza spec. Il `/compact` lo lancia l'utente, quando vuole e anche se il contesto non è pieno: tiene le decisioni e lascia il percorso fatto per arrivarci, che alle spec successive non serve.
