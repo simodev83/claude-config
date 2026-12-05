@@ -53,7 +53,7 @@ Una fase si salta **solo** dopo l'ok esplicito dell'utente.
 
 Richiama ogni fase con lo strumento Skill, passando il tema o la funzione come argomento.
 
-1. **`requisiti`**: finisce quando l'utente approva il documento dei requisiti. È il **primo punto di approvazione**. Prima della prima spec, sotto il messaggio di approvazione scrivi: `Qui scrivi: /compact mantieni: sessione dei documenti di /workflow <tema>, <requisiti con riferimento>, prima spec: <funzione>`, e aspetta che l'utente lo faccia o ti dica di proseguire.
+1. **`requisiti`**: finisce quando l'utente approva il documento dei requisiti. È il **primo punto di approvazione**. Dopo l'approvazione, e dopo aver scelto con l'utente la funzione da cui partire (punto qui sotto), scrivi: `Qui scrivi: /compact mantieni: sessione dei documenti di /workflow <tema>, <requisiti con riferimento>, prima spec: <funzione>`. Aspetta che l'utente lo faccia o ti dica di proseguire.
    - Se l'utente sceglie la modalità mappa, questa sessione si ferma dopo aver tracciato la mappa o risolto una decisione. Spiega che il workflow riprenderà con `/workflow <tema>` nelle prossime sessioni, una decisione alla volta.
    - Se i requisiti contengono più funzioni, elencale e chiedi da quale partire. Le fasi successive si fanno **una funzione alla volta**.
 2. **`spec`**: finisce quando l'utente approva la spec. È il **secondo punto di approvazione**, e chiude il lavoro di questa sessione su quella funzione: la costruzione parte in una sessione nuova. Sotto il messaggio di approvazione della skill `revisione` scrivi:
@@ -69,7 +69,7 @@ Richiama ogni fase con lo strumento Skill, passando il tema o la funzione come a
 
 Quando richiami una fase, passale come argomento **solo** il tema o il nome breve, niente altro: il resto del testo verrebbe letto come parte del nome. La fase capisce dal contesto della conversazione (questa skill è attiva) di essere richiamata dal workflow, e in quel caso restituisce il riferimento a ciò che ha salvato invece di proporre comandi.
 
-Tra requisiti e spec, e tra piano e implementa, scrivi una sola riga: "Fase X completata e salvata in <riferimento>. Passo a Y." Non chiedere un'altra conferma: l'approvazione della fase vale come via libera. Dalla spec in poi usa il **nome breve** della funzione.
+Tra piano e implementa scrivi una sola riga: "Fase X completata e salvata in <riferimento>. Passo a Y." Non chiedere un'altra conferma: l'approvazione della fase vale come via libera. Dalla spec in poi usa il **nome breve** della funzione.
 
 ## Conversazioni lunghe
 

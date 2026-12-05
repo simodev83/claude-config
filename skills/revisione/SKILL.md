@@ -75,8 +75,12 @@ Annota l'ultimo `rev` del documento e l'ultimo `seq` dei commenti: servono al gi
 
 Quando l'utente vuole cambiare un documento già approvato, non lo si modifica nell'archivio: si fa un nuovo giro di revisione.
 
-1. Crea un nuovo documento Docs con lo stesso titolo, partendo dal testo della copia archiviata, senza le righe di testa.
-2. Segui i passi da 3 a 5. Al salvataggio la nuova versione sostituisce la vecchia: con Issues si riscrive il corpo dell'issue (`gh issue edit --body-file`) e si aggiunge un commento `Aggiornata il <data> dopo una nuova revisione`; con File o Locale si riscrive il file, e con archivio File si fa il commit come per il documento originale.
+1. Crea un nuovo documento Docs con lo stesso titolo, partendo dal testo della copia archiviata, senza le righe di testa, senza `Fa parte di`, `Approvato il` e `Note non risolte alla revisione`: si riaggiungono al salvataggio.
+2. Segui i passi da 3 a 5. Al salvataggio la nuova versione sostituisce la vecchia, che resta recuperabile; numeri e percorsi non cambiano, così passi, sotto-issue e pull request restano collegati:
+   - **Issues**: riscrivi il corpo dell'issue (`gh issue edit --body-file`), di cui GitHub conserva la cronologia, e aggiungi un commento `Aggiornata il <data> dopo una nuova revisione`;
+   - **File**: riscrivi il file e fai il commit come per il documento originale: la versione vecchia resta nella storia di git;
+   - **Locale**: prima di riscrivere, copia la versione vecchia accanto come `<nome>.v<N>.md`, con `<N>` il primo numero libero da 1;
+   - **Piano**: non si riscrive; si aggiunge un nuovo commento `## Piano` (con Issues) o si riscrive il file come sopra, come prevede il passo 6 della skill `piano`.
 
 ## Regole
 
