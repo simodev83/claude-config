@@ -62,6 +62,8 @@ Correzione proposta: <cosa fare>
 
 Se un'area non ha problemi, scrivilo in una riga.
 
+In fondo, la sezione **Fuori perimetro**: i problemi del codice esistente, non introdotti da questo strato, che hai notato durante la revisione, nello stesso formato ma con la gravità `Fuori perimetro`. Se uno riguarda la sicurezza o rischia di perdere dati, scrivilo per primo e aggiungi `URGENTE`. Se non ne hai visti, "nessuno".
+
 ## Modalità "collaudo finale"
 
 Esamini tutto il lavoro della funzione, dall'inizio all'ultimo strato.

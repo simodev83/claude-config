@@ -1,6 +1,6 @@
 ---
 name: requisiti
-description: Interrogatorio sui requisiti di un progetto o di una funzione, ad albero delle decisioni, finché non resta nulla di vago; per lavori troppo grandi per una sessione crea una mappa di decisioni su più sessioni. Usala solo quando l'utente scrive /requisiti o quando la skill workflow la richiama.
+description: Interrogatorio sui requisiti di un progetto o di una funzione, ad albero delle decisioni, finché non resta nulla di vago; per lavori troppo grandi per una sessione crea una mappa di decisioni su più sessioni, sempre con il modello di punta. Il documento che ne esce si rivede su Claude Docs. Usala solo quando l'utente scrive /requisiti o quando la skill workflow la richiama.
 argument-hint: "[tema o progetto]"
 ---
 
@@ -51,11 +51,11 @@ Regole:
 - **Copri tutti i rami**: chi usa il sistema, cosa deve fare, cosa succede quando qualcosa va storto (errori, dati mancanti, casi limite), dati e privacy, vincoli (tempi, costi, tecnologie imposte), cosa è **fuori perimetro**.
 - **Niente silenzi**: se stai per dare qualcosa per scontato, trasformalo in una domanda con il tuo consiglio.
 
-L'interrogatorio finisce quando la frontiera è **vuota**: ogni ramo è stato percorso, nessuna questione è rimasta aperta e non resta nulla di presunto. Allora riepiloga le decisioni in una lista breve e chiedi: "È questa la comprensione condivisa?". Non salvare nulla prima della conferma.
+L'interrogatorio finisce quando la frontiera è **vuota**: ogni ramo è stato percorso, nessuna questione è rimasta aperta e non resta nulla di presunto. Allora passa al passo 3: la comprensione condivisa si conferma approvando il documento. Non salvare nulla nell'archivio prima dell'approvazione.
 
-## Passo 3: salva i requisiti
+## Passo 3: il documento e la revisione
 
-Scrivi il documento con questa struttura:
+I requisiti sono il **master** del lavoro: ogni spec che ne discende sarà un suo documento figlio. Carica la skill `revisione` e seguila, con tipo `requisiti`, titolo `Requisiti – <tema>` e questa struttura:
 
 ```markdown
 ## Obiettivo
@@ -77,9 +77,14 @@ Scrivi il documento con questa struttura:
 ## Fuori perimetro
 - <cosa NON si fa, esplicitamente>
 
+## Funzioni
+1. <funzione>: <una riga su cosa fa> (ognuna avrà la sua spec)
+
 ## Questioni aperte
 - <solo se l'utente ha scelto di rimandarle>
 ```
+
+Quando l'utente approva, la skill `revisione` salva la copia nell'archivio così:
 
 - **Issues**: crea un'issue `Requisiti – <tema>` con etichetta `wf:requisiti`.
 - **File o Locale**: `<cartella>/requisiti-<tema>.md` (`<cartella>` è `docs/workflow/` per File, `.claude/specs/` per Locale: sezione 4 della skill `archivio`).

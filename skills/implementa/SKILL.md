@@ -23,7 +23,7 @@ Dopo l'approvazione del piano si procede **in autonomia**, senza chiedere confer
 1. Carica la skill `archivio` ed esegui il suo controllo iniziale, compreso il passo 7 (strumenti per la consegna). Annota: tipo di archivio, consegna (GitHub, git locale, senza git), ramo principale.
 2. Leggi la spec e prendi il suo **nome breve**. Se non c'è, fermati e proponi `/spec <funzione>`.
 3. Leggi il piano: con Issues, l'ultimo commento della spec che inizia con `## Piano` e le sotto-issue `wf:passo`; con File o Locale, `<cartella>/piani/<nome-breve>.md` (`<cartella>` come nella sezione 4 della skill `archivio`). Annota gli strati con i loro passi, rami e basi, e la sezione `Preparazione del worktree` (dipendenze, file locali, comando di test).
-   - Se non c'è e la funzione è piccola, scrivi un mini-piano nello stesso formato della skill `piano` (passi con verifica, un solo strato, preparazione del worktree), mostralo in parole semplici e aspetta l'ok. Poi salvalo come al passo 6 della skill `piano`.
+   - Se non c'è e la funzione è piccola, scrivi un mini-piano nello stesso formato della skill `piano` (passi con verifica, un solo strato, preparazione del worktree), fallo rivedere e salvalo come al passo 6 della skill `piano`, cioè con la revisione su Claude Docs.
    - Se non c'è e la funzione è grande, proponi prima `/piano <funzione>`.
 
 **Dove sono i documenti con archivio File.** Quando il worktree della funzione è aperto, spec e piano sono stati spostati lì (sezione 8 della skill `archivio`, passo 7). Quindi, prima di cercarli, guarda `git worktree list`: se c'è `<radice>/.claude/worktrees/<nome-breve>`, leggili da quella cartella; altrimenti dalla cartella principale.
@@ -64,6 +64,9 @@ In corso: <cosa stai facendo e su quale ramo, per esempio "correzioni del collau
 - Semplificazione: <per strato, dal rapporto del semplificatore>
 - Revisione: <per strato, problemi corretti e problemi segnalati ma non cambiati, con il motivo>
 - Collaudo: <le tabelle dei criteri e dei casi limite, aggiornate dopo le correzioni>
+
+## Fuori perimetro
+- <problema in poche parole>: <cosa, dove, come correggerlo> (da: <agente>, strato N)
 ```
 
 Su strati, rami e passi il file di stato è la fonte autorevole: dopo una divisione (punto b.5) vale lui, non il piano.
@@ -256,11 +259,20 @@ Dai all'utente, in breve e in parole semplici:
 - cosa hanno fatto semplificazione e revisione, cosa è stato corretto e cosa è stato segnalato senza cambiarlo;
 - gli strati divisi durante il lavoro perché erano cresciuti troppo, se ce ne sono;
 - i pezzi senza test e come sono stati controllati;
+- i problemi fuori perimetro, da decidere uno alla volta come nella sezione "Problemi fuori perimetro";
 - cosa controllare prima di unire il lavoro;
 - con consegna GitHub, che la guardia sorveglia le pull request finché la sessione resta aperta: risponde ai commenti, corregge, tiene aggiornati i rami e, quando le ha unite tutte, chiude il worktree; se chiude la sessione, la riprende con `/guardia`;
 - con consegna git locale, che il worktree resta aperto: quando il lavoro è unito può chiedere a Claude di chiuderlo (sezione 8 della skill `archivio`, "Chiusura").
 
 Se sei stata richiamata da `workflow`, non scriverlo all'utente: restituisci queste stesse voci al workflow, che le mostrerà nel suo riepilogo finale.
+
+## Problemi fuori perimetro
+
+I rapporti di `costruttore` e `revisore` hanno una sezione **Fuori perimetro**: problemi del codice esistente che non riguardano la funzione. A ogni rapporto copiali nella sezione `## Fuori perimetro` del file di stato, **senza fermarti** e senza farli correggere: la costruzione resta nel perimetro della spec.
+
+L'unica eccezione è un problema `URGENTE` (sicurezza o perdita di dati): fermati subito e spiegalo all'utente, come nella sezione "Quando fermarsi".
+
+Alla fine, nel rapporto (passo 5), presentali all'utente **uno alla volta**, ognuno in due righe con il tuo consiglio tra: **follow-up**, da affrontare più avanti; **correggi ora**, con una pull request a parte; **ignora**. Follow-up e correzione a parte si fanno come nella sezione 12 della skill `archivio`.
 
 ## Quando fermarsi
 
@@ -272,6 +284,7 @@ Dopo l'approvazione del piano ti fermi a chiedere **solo** in questi casi:
 - ramo di uno strato già esistente;
 - preparazione del worktree fallita: file locale mancante o non escluso, installazione delle dipendenze fallita, test rossi prima di iniziare;
 - un `costruttore` bloccato su una decisione che spetta all'utente;
+- un problema fuori perimetro segnalato come `URGENTE` (sicurezza o perdita di dati);
 - casi scoperti dal `collaudatore`, o un suo test che il costruttore ritiene sbagliato quando la spec non è chiara;
 - un passo che si rivela sbagliato o impossibile: spiega cosa è emerso e cosa proponi, senza riscrivere il piano da sola;
 - test ancora rossi dopo due riprese dello stesso agente;

@@ -51,7 +51,8 @@ Restituisci il rapporto come ultimo messaggio, con questa struttura e nient'altr
 3. **File toccati**: l'uscita di `git diff --stat <base>...HEAD`, più `git status --porcelain` se non è vuoto
 4. **Verifica**: ogni comando di test, linter e controllo dei tipi lanciato, con la sua riga di risultato copiata dall'uscita
 5. **Scostamenti**: dove il lavoro differisce dal piano, cosa hai lasciato ai passi successivi, i pezzi senza un comportamento da provare (con il controllo fatto e il suo risultato), i problemi della revisione non corretti e perché, le risposte del `ricercatore` usate (con il link)
-6. **Domanda** (solo se `BLOCCATO`): la domanda per l'utente, con le opzioni che vedi e quella che consiglieresti
+6. **Fuori perimetro**: i problemi del codice esistente che hai notato ma che non riguardano questo passo (un bug, un pezzo fragile), senza correggerli: per ognuno, cosa, dove e come lo correggeresti. Se uno riguarda la sicurezza o rischia di perdere dati, scrivilo per primo con la parola `URGENTE`. Se non ne hai visti, "nessuno"
+7. **Domanda** (solo se `BLOCCATO`): la domanda per l'utente, con le opzioni che vedi e quella che consiglieresti
 
 Prima di rispondere, controlla:
 

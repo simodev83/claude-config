@@ -81,10 +81,17 @@ Regole:
 
 ## Passo 4: approvazione e salvataggio
 
-1. Mostra all'utente la spec e chiedi l'approvazione. Applica le correzioni richieste.
-2. Dopo l'approvazione salva:
+1. Carica la skill `revisione` e seguila, con tipo `spec`, titolo `Spec – <Funzione>` e come **master** i requisiti collegati, se ci sono: la spec è un loro documento figlio.
+2. Quando l'utente approva, la skill `revisione` salva la copia nell'archivio così:
    - **Issues**: issue `Spec – <Funzione>` con etichetta `wf:spec`. Se esiste un'issue di requisiti o una mappa collegata, crea la spec come sua sotto-issue (`--parent`).
    - **File o Locale**: `<cartella>/spec/<nome-breve>.md`, con prima riga `Stato: aperto`.
 3. Chiudi:
    - **Se sei stata richiamata da `workflow`**: restituisci il riferimento alla spec e il nome breve, poi termina senza proporre comandi.
-   - **Altrimenti**: proponi il passo successivo. Consiglia `/piano <nome-breve>` se la funzione tocca più parti del sistema o richiede scelte tecniche, altrimenti `/implementa <nome-breve>` direttamente, e lascia scegliere l'utente.
+   - **Altrimenti**: questa è la sessione dei documenti. La costruzione parte in una sessione nuova, mentre qui si passa alla spec successiva con il contesto alleggerito. Sotto il messaggio di approvazione della skill `revisione`, aggiungi:
+
+     ```
+     1. Apri una nuova sessione e scrivi: /workflow <nome-breve>   (riparte dal piano)
+     2. Qui scrivi: /compact mantieni: <master con riferimento>, spec approvate con i riferimenti, prossima spec: <funzione>
+     ```
+
+     La seconda riga solo se nei requisiti restano funzioni senza spec. Il `/compact` lo lancia l'utente, quando vuole e anche se il contesto non è pieno: tiene le decisioni e lascia il percorso fatto per arrivarci, che alle spec successive non serve.

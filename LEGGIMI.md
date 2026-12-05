@@ -4,8 +4,8 @@ La mia configurazione di Claude Code: questa cartella è `~/.claude`. Contiene i
 
 | Skill | Comando | Cosa fa |
 |---|---|---|
-| workflow | `/workflow <tema>` | Il regista: esegue requisiti → spec → piano → implementa → guardia, con approvazione dopo ogni fase di decisione |
-| requisiti | `/requisiti <tema>` | Interrogatorio ad albero delle decisioni, una domanda alla volta; modalità mappa per i lavori su più sessioni |
+| workflow | `/workflow <tema>` | Il regista: esegue requisiti → spec → piano → implementa → guardia. Ogni documento si approva su Claude Docs; requisiti e spec in una sessione dei documenti, ogni funzione costruita in una sessione nuova |
+| requisiti | `/requisiti <tema>` | Interrogatorio ad albero delle decisioni, una domanda alla volta; modalità mappa per i lavori su più sessioni, sempre sul modello di punta a livello `xhigh` |
 | spec | `/spec <funzione>` | Specifica con storie utente, casi limite e criteri di accettazione |
 | piano | `/piano <funzione>` | Passi piccoli e verificabili raggruppati in strati, scelta dello stack, preparazione del worktree |
 | implementa | `/implementa <funzione>` | Il regista della costruzione: worktree, un costruttore per passo, test dei casi limite, semplificazione e revisione per strato, collaudo finale, una pull request per strato |
@@ -13,7 +13,8 @@ La mia configurazione di Claude Code: questa cartella è `~/.claude`. Contiene i
 | guardia | `/guardia [numero PR]` | Sorveglia le pull request fino al merge: risponde ai commenti, fa correggere, aggiorna i rami, poi chiude il worktree. Parte da sola alla consegna; `/guardia` la riprende in una nuova sessione |
 | rifletti | `/rifletti [numero PR]` | Rilegge le memorie di tutti i progetti e ti propone quali diventano regole globali (nel `CLAUDE.md` o in `rules/`); apre la pull request, la guardia la segue e dopo il merge cancella le memorie superate. Va lanciata con Claude aperto in `~/.claude` |
 | cronometro | `/cronometro [sessione]` | Legge il diario di un'altra sessione (per esempio un `/implementa` lungo) e pubblica una pagina con dove è andato il tempo e proposte per accorciarlo. Non tocca la sessione analizzata |
-| archivio | — | Regole interne: dove salvare i documenti (GitHub Issues, `docs/workflow/` o cartella locale), worktree, strati e consegna. Non si lancia a mano |
+| archivio | — | Regole interne: dove salvare i documenti (GitHub Issues, `docs/workflow/` o cartella locale), worktree, strati, consegna e follow-up. Non si lancia a mano |
+| revisione | — | Regole interne: il giro di revisione su Claude Docs (documento pronto → commenti → `rivisto` → `approvato` → archivio). Non si lancia a mano |
 
 ## Agenti
 
@@ -31,12 +32,14 @@ Aiutanti che le skill lanciano da sole, ognuno con il suo compito e il suo model
 
 In un progetto scrivi `/workflow <cosa vuoi costruire>`. Claude:
 
-1. ti fa domande finché è chiaro cosa serve (requisiti) e scrive il contratto della funzione, con i criteri per dire che funziona (spec);
+1. ti fa domande finché è chiaro cosa serve (requisiti) e scrive il contratto di ogni funzione, con i criteri per dire che funziona (spec);
 2. divide il lavoro in passi piccoli, raggruppati in strati: ogni strato diventerà una pull request da rileggere (piano);
-3. dopo il tuo ok su questi tre documenti costruisce da solo, in una cartella a parte (worktree) che non tocca il tuo lavoro: un agente per passo, sempre con il test prima del codice; poi, per ogni strato, un secondo agente che cerca i casi limite leggendo solo la spec (se trova un caso che la spec non copre si ferma e ti chiede cosa deve succedere), il riordino e la revisione; alla fine un collaudo criterio per criterio e caso per caso;
-4. se il progetto è su GitHub apre le pull request e resta a sorvegliarle: risponde ai commenti e corregge finché non le unisci tu; altrimenti lascia un ramo pronto da unire.
+3. ogni documento lo scrive su Claude Docs e ti scrive «📄 … pronto, in attesa della tua revisione». Tu commenti le parti da cambiare e scrivi `rivisto`: Claude applica i commenti e risponde in ogni discussione. Quando scrivi `approvato`, il documento si sposta nell'archivio (issue o cartella), dove non cambia più, e ti chiede di cancellare quello su Docs. Un commento con @Claude lo lavora subito un'altra sessione su claude.ai, che non conosce la conversazione: per la revisione bastano commenti semplici;
+4. requisiti e spec si scrivono in una sessione dei documenti, che non si chiude: dopo ogni spec approvata Claude ti dice di aprire una sessione nuova con `/workflow <funzione>` per costruirla e di scrivere `/compact` qui prima della spec successiva;
+5. dopo il tuo ok sul piano costruisce da solo, in una cartella a parte (worktree) che non tocca il tuo lavoro: un agente per passo, sempre con il test prima del codice; poi, per ogni strato, un secondo agente che cerca i casi limite leggendo solo la spec (se trova un caso che la spec non copre si ferma e ti chiede cosa deve succedere), il riordino e la revisione; alla fine un collaudo criterio per criterio e caso per caso;
+6. se il progetto è su GitHub apre le pull request e resta a sorvegliarle: risponde ai commenti e corregge finché non le unisci tu; altrimenti lascia un ramo pronto da unire.
 
-Si ferma a chiederti qualcosa solo quando serve una tua decisione. Per un bug basta `/tdd <cosa non funziona>`.
+Si ferma a chiederti qualcosa solo quando serve una tua decisione. I problemi trovati per strada, fuori dal lavoro in corso, te li presenta alla fine: li salvi come follow-up (etichetta `wf:follow-up`), li fai correggere subito con una pull request a parte, oppure li ignori. Per un bug basta `/tdd <cosa non funziona>`.
 
 Ogni tanto, per fare ordine:
 
@@ -127,7 +130,7 @@ Durante `/workflow` Claude richiama le altre skill e lancia comandi `git` e `gh`
     "allow": [
       "Skill(archivio)", "Skill(requisiti)", "Skill(spec)",
       "Skill(piano)", "Skill(implementa)", "Skill(tdd)",
-      "Skill(guardia)", "Skill(rifletti)"
+      "Skill(guardia)", "Skill(rifletti)", "Skill(revisione)"
     ]
   }
 }

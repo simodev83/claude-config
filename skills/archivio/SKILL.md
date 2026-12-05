@@ -1,6 +1,6 @@
 ---
 name: archivio
-description: Regole condivise su dove salvare requisiti, mappe, spec e piani del workflow (GitHub Issues, file in docs/workflow o cartella locale non condivisa), su come aprire e chiudere il worktree di lavoro, impilare gli strati con gh stack, usare gh e git in modo sicuro e consegnare il lavoro con pull request. Caricala quando una delle skill requisiti, spec, piano, implementa, tdd, guardia, workflow o rifletti te lo chiede; non serve in nessun altro caso.
+description: Regole condivise su dove salvare requisiti, mappe, spec e piani del workflow (GitHub Issues, file in docs/workflow o cartella locale non condivisa), su come aprire e chiudere il worktree di lavoro, impilare gli strati con gh stack, usare gh e git in modo sicuro, consegnare il lavoro con pull request e registrare i follow-up dei problemi trovati per strada. Caricala quando una delle skill requisiti, spec, piano, implementa, tdd, guardia, workflow o rifletti te lo chiede; non serve in nessun altro caso.
 user-invocable: false
 ---
 
@@ -89,6 +89,7 @@ gh label create "wf:mappa" --color 0E8A16 --description "Workflow: mappa di un l
 gh label create "wf:decisione" --color FBCA04 --description "Workflow: decisione da risolvere" --force
 gh label create "wf:spec" --color 1D76DB --description "Workflow: specifica di una funzione" --force
 gh label create "wf:passo" --color C5DEF5 --description "Workflow: passo del piano" --force
+gh label create "wf:follow-up" --color D93F0B --description "Workflow: problema trovato per strada, da affrontare dopo" --force
 ```
 
 ## 3. Operazioni con le Issues
@@ -256,7 +257,7 @@ Uno **strato** è un pezzo del lavoro con un solo scopo, abbastanza piccolo da r
 
 ## 10. Consegna del lavoro
 
-Usata da `implementa`, da `tdd` e da `rifletti`. Prerequisito: il lavoro è su rami **diversi** dal ramo principale, con tutti i test verdi su ogni strato. Se il lavoro è sul ramo principale, **non** aprire pull request: spiega all'utente la situazione e chiedi come procedere.
+Usata da `implementa`, da `tdd`, da `rifletti` e dalla correzione a parte (sezione 12). Prerequisito: il lavoro è su rami **diversi** dal ramo principale, con tutti i test verdi su ogni strato. Se il lavoro è sul ramo principale, **non** aprire pull request: spiega all'utente la situazione e chiedi come procedere.
 
 **Corpi delle pull request.** Uno per strato, scritto con lo strumento Write in `<cartella comune>/wf/<nome-breve>/pr-<n>.md`, dove `<cartella comune>` è quella stampata da `git rev-parse --path-format=absolute --git-common-dir` e `<n>` è il numero dello strato. La struttura la dà la skill che consegna. Se la scrittura fallisce, non lanciare il comando `gh`.
 
@@ -294,3 +295,23 @@ Usata da `implementa`, da `tdd` e da `rifletti`. Prerequisito: il lavoro è su r
 - Non fare mai merge di una pull request: il merge lo fa l'utente.
 - Non modificare impostazioni del repo (rami protetti, permessi, attivazione Issues, pile di pull request) senza richiesta esplicita.
 - Se un comando `gh` fallisce per permessi o autenticazione, fermati e riporta l'errore: non cercare strade alternative.
+
+## 12. Follow-up e correzione a parte
+
+Un problema trovato per strada, fuori dal perimetro del lavoro in corso, non si perde e non sporca il lavoro in corso. Lo usano `workflow` (sessione dei documenti) e `implementa` (fine della costruzione).
+
+**Follow-up.** Si scrive sempre per primo, anche quando poi si corregge subito, così l'indagine resta salvata:
+
+- **Issues**: issue `Follow-up – <problema in poche parole>`, etichetta `wf:follow-up`, con `--body-file` (sezione 3);
+- **File o Locale**: `<cartella>/follow-up/<nome-breve>.md`, con prima riga `Stato: aperto`.
+
+Il corpo ha quattro parti: **Cosa** (il comportamento sbagliato, in parole semplici), **Dove** (moduli e punti in cui si vede), **Come correggerlo** (la proposta, con il test che lo dimostrerebbe), **Trovato durante** (il lavoro in corso, con il suo riferimento).
+
+**Correzione a parte.** Solo con git e con l'ok dell'utente. Il lavoro lo fa un agente `costruttore` in un worktree separato; nella sessione resta solo il collegamento al risultato.
+
+1. Nome breve del problema (sezione 6) e ramo `fix/<nome-breve>`; se il nome è già usato, scegline un altro.
+2. Preparazione: guarda nel progetto come si installano le dipendenze, quali file locali servono e come si lanciano i test. Se uno di questi punti non è chiaro, chiedi all'utente; altrimenti mostrali in una riga e prosegui.
+3. Apri il worktree come nella sezione 8, con quel ramo e quella preparazione; il passo 7 (documenti) non si applica.
+4. Lancia un `costruttore` con l'incarico del punto b.1 della skill `implementa`. Spec e piano sono il follow-up, il passo è `Correzione – <problema>`, i criteri sono "il comportamento corretto descritto nel follow-up", i punti di test quelli della proposta. Al rapporto fai i controlli del punto b.3 della skill `implementa`; se risponde `BLOCCATO`, porta la domanda all'utente.
+5. Consegna come nella sezione 10 con uno strato solo, ma **senza avviare la guardia**: questa sessione ha un altro lavoro. Il corpo della pull request dice cosa cambia, quali test lo verificano e chiude il follow-up (`Closes #<numero>` con Issues).
+6. Esci dal worktree con `ExitWorktree` e `action: "keep"` e torna al lavoro di prima. All'utente scrivi una riga sola: la pull request (o il ramo), da rileggere e unire quando vuole, e che può farla sorvegliare con `/guardia` in un'altra sessione. Il worktree si chiude dopo il merge (sezione 8, "Chiusura").
