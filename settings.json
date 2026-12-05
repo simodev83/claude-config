@@ -19,7 +19,16 @@
     "command": "bash ~/.claude/statusline-command.sh"
   },
   "enabledPlugins": {
-    "mattpocock-skills@claude-plugins-official": false
+    "mattpocock-skills@claude-plugins-official": false,
+    "kit-ui@kit-ui-locale": true
+  },
+  "extraKnownMarketplaces": {
+    "kit-ui-locale": {
+      "source": {
+        "source": "directory",
+        "path": "/home/simone-ubuntu/Scrivania/Claude_Progetti/kit-ui"
+      }
+    }
   },
   "modelSettings": {
     "claude-fable-5-1": {
