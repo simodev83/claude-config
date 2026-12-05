@@ -2,6 +2,21 @@
 
 Usala quando il lavoro non sta in una conversazione. Invece di un unico interrogatorio si disegna una **mappa**: un indice delle decisioni da prendere, risolte **una per sessione**.
 
+## Prima di tutto: il modello di punta
+
+Le decisioni della mappa sono le scelte più pesanti del lavoro: ogni sessione della mappa, sia per tracciarla sia per risolvere una decisione, gira sul **modello di punta** a livello di ragionamento `xhigh`. Il controllo si fa all'inizio di ogni sessione, prima di qualsiasi domanda.
+
+1. **Quale modello.** Il modello di punta è quello che la panoramica dei modelli di Anthropic indica per il ragionamento più impegnativo e il lavoro più lungo. Se non sei sicura di quale sia oggi, chiedilo all'agente `ricercatore`.
+2. **Il modello attuale.** Confronta il modello su cui stai girando (l'identificativo nel prompt di sistema) con il modello di punta.
+3. **Il livello predefinito.** Leggi in `~/.claude/settings.json` il valore `modelSettings.<identificativo del modello di punta>.effortLevel`.
+   - Se manca, il modello di punta è nuovo: dillo all'utente e chiedigli di confermare `xhigh` per lui. Con il suo ok aggiungi il valore in quel file, lasciando intatto il resto.
+   - Se c'è ma non è `xhigh`, proponi all'utente di correggerlo; con il suo ok cambialo in quel file.
+   - `max` non si usa: la documentazione lo segnala per overthinking e rendimenti decrescenti.
+4. **Se il modello attuale non è quello di punta**, **fermati** e scrivi all'utente: "La mappa richiede il modello di punta a livello xhigh. Lancia `/model`, scegli <nome del modello di punta> e premi `s` per usarlo solo in questa sessione; poi `/effort xhigh`. Scrivimi ok quando hai fatto." Riparti solo quando il modello attuale è quello di punta.
+5. **Il livello della sessione.** Il livello con cui gira davvero la sessione può cambiare con `/effort` e non si legge dai file: se il modello è già quello giusto, chiedi all'utente di confermare che la sessione è a `xhigh` (o di lanciare `/effort xhigh`) prima della prima domanda.
+
+Una skill non può cambiare da sola il modello di tutta la sessione: per questo il cambio lo fa l'utente.
+
 ## La regola più importante: si pianifica, non si esegue
 
 Ogni elemento della mappa è una **domanda la cui risposta è una decisione**, mai un pezzo di lavoro da costruire. "Scegliere il database" è una decisione; "creare le tabelle" è lavoro, e non va sulla mappa. Quando senti la spinta a "fare" invece che a "decidere", sei arrivato al bordo della mappa: è il momento di passare a `/spec`.

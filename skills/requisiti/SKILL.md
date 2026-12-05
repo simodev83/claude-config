@@ -1,6 +1,6 @@
 ---
 name: requisiti
-description: Interrogatorio sui requisiti di un progetto o di una funzione, ad albero delle decisioni, finché non resta nulla di vago; per lavori troppo grandi per una sessione crea una mappa di decisioni su più sessioni. Usala solo quando l'utente scrive /requisiti o quando la skill workflow la richiama.
+description: Interrogatorio sui requisiti di un progetto o di una funzione, ad albero delle decisioni, finché non resta nulla di vago; per lavori troppo grandi per una sessione crea una mappa di decisioni su più sessioni, sempre con il modello di punta. Il documento che ne esce si rivede su Claude Docs. Usala solo quando l'utente scrive /requisiti o quando la skill workflow la richiama.
 argument-hint: "[tema o progetto]"
 ---
 
@@ -14,8 +14,8 @@ Scopo: arrivare a una **comprensione condivisa** di cosa costruire, facendo emer
 
 1. Carica la skill `archivio` ed esegui il suo controllo iniziale.
 2. Leggi quello che esiste già: `CLAUDE.md`, README, codice rilevante, e nell'archivio eventuali requisiti o mappe sullo stesso tema.
-   - Se esiste una **mappa aperta** sul tema, salta il passo 1: leggi [mappa.md](mappa.md) e vai direttamente a "Sessioni successive".
-   - Se esistono già requisiti sul tema, chiedi se aggiornarli o partire da zero.
+   - Se esiste una **mappa aperta** sul tema, salta il passo 1: leggi [mappa.md](mappa.md), fai il controllo "Prima di tutto: il modello di punta" e poi vai a "Sessioni successive".
+   - Se esistono già requisiti sul tema, chiedi se aggiornarli (con un nuovo giro di revisione, passo 6 della skill `revisione`) o partire da zero.
 
 ## Passo 1: scegli la modalità
 
@@ -51,11 +51,11 @@ Regole:
 - **Copri tutti i rami**: chi usa il sistema, cosa deve fare, cosa succede quando qualcosa va storto (errori, dati mancanti, casi limite), dati e privacy, vincoli (tempi, costi, tecnologie imposte), cosa è **fuori perimetro**.
 - **Niente silenzi**: se stai per dare qualcosa per scontato, trasformalo in una domanda con il tuo consiglio.
 
-L'interrogatorio finisce quando la frontiera è **vuota**: ogni ramo è stato percorso, nessuna questione è rimasta aperta e non resta nulla di presunto. Allora riepiloga le decisioni in una lista breve e chiedi: "È questa la comprensione condivisa?". Non salvare nulla prima della conferma.
+L'interrogatorio finisce quando la frontiera è **vuota**: ogni ramo è stato percorso, nessuna questione è rimasta aperta e non resta nulla di presunto. Allora passa al passo 3: la comprensione condivisa si conferma approvando il documento. Non salvare nulla nell'archivio prima dell'approvazione.
 
-## Passo 3: salva i requisiti
+## Passo 3: il documento e la revisione
 
-Scrivi il documento con questa struttura:
+I requisiti sono il **master** del lavoro: ogni spec che ne discende sarà un suo documento figlio. Carica la skill `revisione` e seguila, con tipo `requisiti`, titolo `Requisiti – <tema>`, come riga di testa `Stato: aperto` con archivio File o Locale, e questa struttura:
 
 ```markdown
 ## Obiettivo
@@ -77,9 +77,14 @@ Scrivi il documento con questa struttura:
 ## Fuori perimetro
 - <cosa NON si fa, esplicitamente>
 
+## Funzioni
+1. <funzione>: <una riga su cosa fa> (ognuna avrà la sua spec)
+
 ## Questioni aperte
 - <solo se l'utente ha scelto di rimandarle>
 ```
+
+Quando l'utente approva, la skill `revisione` salva la copia nell'archivio così:
 
 - **Issues**: crea un'issue `Requisiti – <tema>` con etichetta `wf:requisiti`.
 - **File o Locale**: `<cartella>/requisiti-<tema>.md` (`<cartella>` è `docs/workflow/` per File, `.claude/specs/` per Locale: sezione 4 della skill `archivio`).
@@ -87,4 +92,4 @@ Scrivi il documento con questa struttura:
 ## Passo 4: chiudi
 
 - **Se sei stata richiamata da `workflow`**: restituisci il riferimento a quanto salvato e l'elenco delle funzioni che i requisiti contengono, poi termina senza proporre comandi. Il workflow decide il seguito.
-- **Altrimenti**: dai all'utente il riferimento a quanto salvato e proponi il passo successivo, `/spec <funzione>` per la prima funzione da specificare. Se i requisiti coprono più funzioni, elencale e proponi da quale partire.
+- **Altrimenti**: proponi il passo successivo, `/spec <funzione>` per la prima funzione da specificare; se i requisiti coprono più funzioni, elencale e proponi da quale partire. Prima della spec, suggerisci di alleggerire il contesto: `/compact mantieni: <requisiti con riferimento>, prossima spec: <funzione>`. L'interrogatorio è già tutto nei requisiti approvati.
