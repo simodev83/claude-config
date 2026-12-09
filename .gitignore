@@ -17,3 +17,9 @@
 
 # Skill sincronizzate da claude.ai: le gestisce Anthropic.
 /skills/synced/
+
+# Skill di Higgsfield: le installa e aggiorna il loro strumento.
+/skills/higgsfield-*/
+
+# Cestino delle skill cancellate da Claude Code.
+/skills/.trash/
