@@ -141,15 +141,19 @@ Raccogli tutte le richieste dello stesso strato di questo risveglio e correggile
 Si fa una volta sola per tutto il lavoro, anche se più strati stampano `INDIETRO` o `CONFLITTO`.
 
 - **In pila:**
-  1. "Prima di toccare un ramo" per tutti gli strati aperti.
+  1. "Prima di toccare un ramo" per tutti gli strati aperti, poi annota la base del lavoro: `git merge-base origin/<principale> <ramo dello strato più basso>`.
   2. `gh stack rebase`: aggiorna il ramo principale e ribasa tutti gli strati, senza pubblicare. Se esce con 3 c'è un conflitto: risolvilo come nella sezione 9 di `archivio` (solo i conflitti banali, altrimenti `gh stack rebase --abort` e **fermati**), poi `gh stack rebase --continue`.
   3. Il comando di test su ogni strato (`gh stack bottom`, poi `gh stack up` da uno all'altro); se uno è rosso, è "Una modifica" su quello strato.
-  4. `gh stack push`, poi `gh stack view --json | jq '[.branches[] | select(.needsRebase and (.isMerged | not))] | length'` deve dare 0; altrimenti ripeti dal punto 2.
+  4. Le copie degli aiuti di test (vedi sotto); se ne trovi su uno strato, è "Una modifica" su quello strato.
+  5. `gh stack push`, poi `gh stack view --json | jq '[.branches[] | select(.needsRebase and (.isMerged | not))] | length'` deve dare 0; altrimenti ripeti dal punto 2.
 - **Senza pila:**
-  1. "Prima di toccare un ramo", poi annota il commit che c'è su GitHub: `git rev-parse origin/<ramo>`.
+  1. "Prima di toccare un ramo", poi annota il commit che c'è su GitHub, `git rev-parse origin/<ramo>`, e la base del lavoro, `git merge-base origin/<principale> <ramo>`.
   2. `git rebase origin/<principale>`. Se c'è un conflitto, risolvilo solo se è banale come nella sezione 9 di `archivio`, poi `git add <file>` e `git rebase --continue`; altrimenti `git rebase --abort` e **fermati**.
   3. Il comando di test; se è rosso, è "Una modifica".
-  4. `git push --force-with-lease=<ramo>:<commit annotato> origin <ramo>`: se qualcuno ha cambiato il ramo su GitHub nel frattempo, il push si rifiuta. In quel caso **fermati** e dillo.
+  4. Le copie degli aiuti di test (vedi sotto); se ne trovi, è "Una modifica".
+  5. `git push --force-with-lease=<ramo>:<commit annotato> origin <ramo>`: se qualcuno ha cambiato il ramo su GitHub nel frattempo, il push si rifiuta. In quel caso **fermati** e dillo.
+
+**Le copie degli aiuti di test.** Il rebase porta nel lavoro quello che è arrivato sul ramo principale, compresi gli aiuti di test condivisi nati dopo che il lavoro è partito; i test restano verdi anche se il lavoro ne ha una copia sua. Con `git diff <base annotata al punto 1>..origin/<principale> --stat` guarda se sono cambiati il file comune dei test, la cartella di supporto dei test o l'elenco degli aiuti nel `CLAUDE.md` del progetto. Se sì, cerca nelle modifiche del lavoro (`git diff origin/<principale>...<ramo>`) funzioni, classi o servizi finti che fanno la stessa cosa di un aiuto condiviso, o che ne hanno il nome. Se il progetto ha un controllo automatico delle copie (per esempio nel comando dei controlli statici), basta che quello passi.
 
 Una riga nel registro.
 
