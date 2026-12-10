@@ -45,6 +45,7 @@ Leggi la spec. Poi le modifiche: con git, lancia tu `git log <intervallo>` e `gi
 - Regole del linter disattivate o avvisi nascosti, nel codice (`eslint-disable`, `# noqa`, `@ts-ignore`, `# type: ignore` e simili) o nei file di configurazione (`per-file-ignores`, `ignore`, regole spente o abbassate ad avviso); l'unica eccezione è quella concessa dall'utente con un motivo e una scadenza.
 - Docstring mancanti o che ripetono la firma; commenti che non spiegano un "perché".
 - Un modo di fare diverso da quello del progetto, oppure copiato da codice esistente che viola le buone pratiche.
+- Nei test, aiuti scritti da capo o copiati da un altro file quando il progetto ne ha già uno condiviso (nel file comune dei test, nella cartella di supporto, tra quelli elencati nel `CLAUDE.md` del progetto), funzioni locali con lo stesso nome di una condivisa, che la nascondono senza errori, e classi di supporto dichiarate dentro un file di test. Cerca anche le copie di aiuti condivisi arrivati sul ramo principale dopo che lo strato è partito: `git diff <base dello strato>..<ramo principale>` sulla cartella dei test mostra gli aiuti nuovi. È un problema **importante**: la copia resta indietro quando l'aiuto condiviso cambia.
 
 ## Modalità "consegna"
 
