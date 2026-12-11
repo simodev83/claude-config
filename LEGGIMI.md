@@ -59,7 +59,7 @@ Il `.gitignore` esclude tutto tranne la configurazione elencata al suo interno. 
 
 ## Installare su un altro computer
 
-Su Ubuntu, o dentro WSL su Windows. Il repo è privato: serve `gh` con l'account simodev83.
+Su Ubuntu, o dentro WSL su Windows. Il repo è pubblico: per scaricarlo non serve un account. L'accesso a `gh` con simodev83 serve per inviare modifiche e per scaricare il plugin `kit-ui`, che sta in un repo privato.
 
 ### Cosa serve
 
