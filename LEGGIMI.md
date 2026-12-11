@@ -107,6 +107,17 @@ Per aggiornare: `git -C ~/.claude pull`.
 
 Le skill si modificano direttamente qui, in `~/.claude/skills`: non c'è più uno script di installazione.
 
+### Il plugin kit-ui
+
+Le skill per le interfacce (animazioni, grafici, rifinitura) e il controllo sulle dipendenze stanno in un repo privato a parte, `simodev83/kit-ui`. Il suo hook richiede Node.js. Dopo aver scaricato la configurazione, una volta per computer:
+
+```bash
+claude plugin marketplace add https://github.com/simodev83/kit-ui.git
+claude plugin install kit-ui@kit-ui-locale
+```
+
+Per aggiornarlo: `claude plugin marketplace update kit-ui-locale`, poi `claude plugin update kit-ui@kit-ui-locale`.
+
 ## Un account diverso per un repo
 
 L'account attivo di `gh` (di norma simodev83) vale per tutti i repo. Un repo che deve usare l'altro account lo dichiara una volta sola, nella propria configurazione di git, con questi due comandi lanciati nella sua cartella:
