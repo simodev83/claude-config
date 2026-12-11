@@ -105,6 +105,8 @@ git checkout -f -t origin/main
 
 Per aggiornare: `git -C ~/.claude pull`.
 
+Le skill si modificano direttamente qui, in `~/.claude/skills`: non c'è più uno script di installazione.
+
 ### Il plugin kit-ui
 
 Le skill per le interfacce (animazioni, grafici, rifinitura) e il controllo sulle dipendenze stanno in un repo privato a parte, `simodev83/kit-ui`. Il suo hook richiede Node.js. Dopo aver scaricato la configurazione, una volta per computer:
@@ -115,8 +117,6 @@ claude plugin install kit-ui@kit-ui-locale
 ```
 
 Per aggiornarlo: `claude plugin marketplace update kit-ui-locale`, poi `claude plugin update kit-ui@kit-ui-locale`.
-
-Le skill si modificano direttamente qui, in `~/.claude/skills`: non c'è più uno script di installazione.
 
 ## Un account diverso per un repo
 
